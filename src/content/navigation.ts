@@ -9,14 +9,13 @@ export const primaryNav: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-export const consultationCta: NavItem = { label: "Get Started", href: "/contact" };
+export const consultationCta: NavItem = { label: "Book a free consultation", href: "/contact" };
 
 /** Footer "Quick Links". */
 export const companyNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
-  { label: "About Us", href: "/about" },
-  { label: "Projects", href: "/about#projects" },
+  { label: "About & Projects", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 

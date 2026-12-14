@@ -8,21 +8,15 @@ import { Logo } from "./Logo";
 
 interface FooterProps {
   settings: SiteSettings;
+  services: { name: string; slug: string }[];
 }
 
-/** Curated footer service list, from the website content brief's "Our Services" footer column. */
-const footerServices = [
-  { label: "AI & Automation", href: "/services/ai-automation" },
-  { label: "Web Development", href: "/services/web-development" },
-  { label: "Software Solutions", href: "/services/custom-software-erp" },
-  { label: "SaaS Development", href: "/services/saas-development" },
-  { label: "Graphic Design", href: "/services/ui-ux-design" },
-];
 
-export function Footer({ settings }: FooterProps) {
+export function Footer({ settings, services }: FooterProps) {
+  const footerServices = services.map((s) => ({ label: s.name, href: `/services/${s.slug}` }));
   const columns = [
-    { title: "Quick Links", links: companyNav },
-    { title: "Our Services", links: footerServices },
+    { title: "Company", links: companyNav },
+    { title: "Services", links: footerServices },
   ];
 
   const contact: { label: string; href: string }[] = [];
@@ -32,14 +26,14 @@ export function Footer({ settings }: FooterProps) {
 
   return (
     <footer className="bg-ink text-white">
-      <Container className="pt-20 pb-10 sm:pt-24">
+      <Container className="pt-16 pb-10 sm:pt-20">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Logo tone="light" />
             <p className="mt-6 max-w-sm text-ink-muted">
-              Engineering the Digital Future with AI, Innovation &amp; Software Excellence.
+              A Karachi software house building websites, custom software, SaaS products, AI automation and design.
             </p>
-            <div className="mt-8 space-y-2 text-sm">
+            <div className="mt-8 space-y-2">
               <p className="font-semibold">Contact</p>
               {contact.map((c) => (
                 <a key={c.href} href={c.href} className="link-underline block text-ink-muted hover:text-white">
@@ -47,9 +41,6 @@ export function Footer({ settings }: FooterProps) {
                 </a>
               ))}
               {settings.address && <p className="text-ink-muted">{settings.address}</p>}
-              <Link href="/contact" className="link-underline inline-block text-accent">
-                Send us a message
-              </Link>
             </div>
             {settings.social.length > 0 && (
               <ul className="mt-6 flex gap-4 text-sm">
@@ -73,7 +64,7 @@ export function Footer({ settings }: FooterProps) {
             {columns.map((col) => (
               <div key={col.title}>
                 <p className="text-sm font-semibold">{col.title}</p>
-                <ul className="mt-5 space-y-3 text-sm">
+                <ul className="mt-4 space-y-3">
                   {col.links.map((l) => (
                     <li key={l.href}>
                       <Link href={l.href} className="link-underline text-ink-muted hover:text-white">
@@ -87,8 +78,8 @@ export function Footer({ settings }: FooterProps) {
           </nav>
         </div>
 
-        <div className="mt-20 flex flex-col gap-4 border-t border-ink-line pt-8 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>&copy; 2026 {settings.companyName}. All Rights Reserved.</p>
+        <div className="mt-14 flex flex-col gap-4 border-t border-ink-line pt-8 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>&copy; 2026 {settings.companyName}. All rights reserved.</p>
           <ul className="flex gap-6">
             {legalNav.map((l) => (
               <li key={l.href}>

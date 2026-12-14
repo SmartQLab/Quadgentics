@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { CaseStudyCard } from "@/components/home/CaseStudies";
 import { FinalCTA } from "@/components/home/FinalCTA";
-import { Partnership } from "@/components/home/Partnership";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { PageHero } from "@/components/shared/PageHero";
 import { Section } from "@/components/shared/Section";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import { getCaseStudies } from "@/lib/content";
+import { getCaseStudies, getServices, getSiteSettings } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -17,74 +17,94 @@ export const metadata: Metadata = pageMetadata({
   path: "/about",
 });
 
-const projectCategories = ["Web Development", "SaaS Solutions", "AI & Automation", "Mobile Applications", "Graphic Design"];
-
 export default async function AboutPage() {
-  const studies = await getCaseStudies();
+  const [studies, services, settings] = await Promise.all([getCaseStudies(), getServices(), getSiteSettings()]);
   return (
     <>
       <PageHero
-        eyebrow="About Us"
-        title="Meet Quadgentics."
+        title="Meet Quadgentics"
         description="Quadgentics is a Karachi-based software house focused on building innovative digital products and technology solutions. We bring together software development, artificial intelligence, automation and creative design to help businesses transform ideas into reality."
       />
 
-      <Section labelledBy="mission-title">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="eyebrow mb-6">Our Mission</p>
-            <h2 id="mission-title" className="text-headline font-semibold text-balance">
-              Empowering businesses with innovative technology.
-            </h2>
+      <Section labelledBy="facts-title">
+        <h2 id="facts-title" className="text-headline font-semibold">
+          At a glance
+        </h2>
+        <dl className="mt-8 grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+          <div className="border-b border-line py-5 sm:pr-6">
+            <dt className="text-sm font-semibold text-accent-strong">Based in</dt>
+            <dd className="mt-1 text-lg font-medium">Karachi, Pakistan</dd>
+            <dd className="text-muted">Working with clients locally and remotely</dd>
           </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <p className="text-lead text-muted text-pretty">
+          <div className="border-b border-line py-5 sm:pr-6">
+            <dt className="text-sm font-semibold text-accent-strong">What we build</dt>
+            <dd className="mt-1">
+              <ul className="space-y-0.5">
+                {services.map((s) => (
+                  <li key={s.slug}>
+                    <Link href={`/services/${s.slug}`} className="link-underline">
+                      {s.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+          <div className="border-b border-line py-5 sm:pr-6">
+            <dt className="text-sm font-semibold text-accent-strong">Partner</dt>
+            <dd className="mt-1 text-lg font-medium">Antech Solution</dd>
+            <dd className="text-muted">Extends the software, AI and digital services we can deliver</dd>
+          </div>
+          <div className="border-b border-line py-5">
+            <dt className="text-sm font-semibold text-accent-strong">Talk to us</dt>
+            {settings.contactEmail && (
+              <dd className="mt-1">
+                <a href={`mailto:${settings.contactEmail}`} className="link-underline">
+                  {settings.contactEmail}
+                </a>
+              </dd>
+            )}
+            {settings.contactPhone && (
+              <dd>
+                <a href={`tel:${settings.contactPhone.replace(/\s+/g, "")}`} className="link-underline">
+                  {settings.contactPhone}
+                </a>
+              </dd>
+            )}
+          </div>
+        </dl>
+      </Section>
+
+      <Section tone="mist" labelledBy="mission-title">
+        <h2 id="mission-title" className="sr-only">
+          Mission and vision
+        </h2>
+        <dl className="grid gap-10 md:grid-cols-2 md:gap-12">
+          <div className="border-t-2 border-accent-strong pt-5">
+            <dt className="font-display text-title font-semibold">Our mission</dt>
+            <dd className="mt-3 text-lead text-muted text-pretty">
               To empower businesses with innovative technology and creative digital solutions that make a lasting
               impact.
-            </p>
+            </dd>
           </div>
-        </div>
-      </Section>
-
-      <Section tone="mist" labelledBy="vision-title">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="eyebrow mb-6">Our Vision</p>
-            <h2 id="vision-title" className="text-headline font-semibold text-balance">
-              A trusted technology partner, worldwide.
-            </h2>
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <p className="text-lead text-muted text-pretty">
+          <div className="border-t-2 border-ink pt-5">
+            <dt className="font-display text-title font-semibold">Our vision</dt>
+            <dd className="mt-3 text-lead text-muted text-pretty">
               To become a trusted technology partner for businesses worldwide through innovation, quality and
               continuous growth.
-            </p>
+            </dd>
           </div>
-        </div>
+        </dl>
       </Section>
-
-      <Partnership
-        eyebrow="Our Partnership"
-        title="Strong Partnerships. Greater Possibilities."
-        body="Quadgentics collaborates with Antech Solution to expand its capabilities and deliver a wider range of software, AI and digital services."
-      />
 
       <Section id="projects" labelledBy="projects-title">
         <SectionHeading
           id="projects-title"
-          eyebrow="Our Projects"
-          title="Our work speaks through innovation."
-          description="Explore our selected projects across different industries and digital platforms."
+          title="Our projects"
+          description="We publish client work only with the client's written approval."
           align="split"
         />
-        <div className="mt-10 flex flex-wrap gap-2">
-          {projectCategories.map((c) => (
-            <span key={c} className="inline-flex rounded-full border border-line px-4 py-2 text-sm font-medium">
-              {c}
-            </span>
-          ))}
-        </div>
-        <div className="mt-16">
+        <div className="mt-10">
           {studies.length > 0 ? (
             <ul className="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
               {studies.map((s) => (
@@ -93,20 +113,16 @@ export default async function AboutPage() {
             </ul>
           ) : (
             <EmptyState
-              title="Real projects are coming soon."
-              description="Real project names, images and case studies will be added here after company approval. In the meantime, we're happy to discuss relevant experience directly."
-              ctaLabel="Talk to our team"
+              title="No client projects are published yet."
+              description="Case studies will appear here once clients approve them. Until then, ask us on a free consultation call and we'll walk you through relevant experience."
+              ctaLabel="Book a free consultation"
               ctaHref="/contact"
             />
           )}
         </div>
       </Section>
 
-      <FinalCTA
-        title="Let's Create Something Exceptional."
-        description="Have a project in mind? We'd love to hear about it."
-        ctaLabel="Start a Project"
-      />
+      <FinalCTA />
     </>
   );
 }

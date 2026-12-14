@@ -19,7 +19,7 @@ const sections: LegalSection[] = [
   {
     heading: "Information we collect",
     body: [
-      "When you submit the contact or consultation request form, we collect the details you provide: your name, work email address, company, phone number (optional), country, the service you are interested in, the type of inquiry and your message.",
+      "When you submit the contact or consultation request form, we collect the details you provide: your name, email address, company, phone number (optional), country, the service you are interested in, the type of inquiry and your message.",
       "Like most websites, our hosting infrastructure may record technical information such as IP address, browser type and the pages requested. This is used for security and to keep the site running reliably.",
     ],
   },

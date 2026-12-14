@@ -14,9 +14,8 @@ interface LegalPageProps {
 
 export function LegalPage({ title, updated, intro, sections }: LegalPageProps) {
   return (
-    <article className="bg-paper pt-36 pb-24 sm:pt-44">
+    <article className="hero-pad bg-paper">
       <Container className="max-w-3xl">
-        <p className="eyebrow mb-8">Legal</p>
         <h1 className="text-headline font-semibold">{title}</h1>
         <p className="mt-4 text-sm text-muted">Last updated: {updated}</p>
         <p className="mt-10 text-lead text-muted">{intro}</p>

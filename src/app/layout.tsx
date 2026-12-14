@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope } from "next/font/google";
+import { Manrope, Saira_Semi_Condensed } from "next/font/google";
 
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -14,10 +14,18 @@ const manrope = Manrope({
   display: "swap",
 });
 
+// Display face for headings: squared forms echo the QUADGENTICS wordmark.
+const saira = Saira_Semi_Condensed({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-saira",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "Quadgentics — We Build for the Future",
+    default: "Quadgentics: websites, software and automation from Karachi",
     template: "%s | Quadgentics",
   },
   description:
@@ -39,13 +47,13 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const navServices = services.map(({ name, slug, category }) => ({ name, slug, category }));
 
   return (
-    <html lang="en" className={manrope.variable}>
+    <html lang="en" className={`${manrope.variable} ${saira.variable}`}>
       <body className="min-h-dvh antialiased">
         <Header services={navServices} />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}
         </main>
-        <Footer settings={settings} />
+        <Footer settings={settings} services={navServices} />
       </body>
     </html>
   );

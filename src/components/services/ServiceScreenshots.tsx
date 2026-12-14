@@ -24,7 +24,6 @@ export function ServiceScreenshots({ service }: { service: Product }) {
   if (screenshots.length === 0 && !demoVideo) return null;
   return (
     <Section tone="mist" labelledBy="screens-title">
-      <p className="eyebrow mb-6">See it</p>
       <h2 id="screens-title" className="text-headline font-semibold">
         {name} in practice
       </h2>

@@ -20,7 +20,7 @@ async function readLog(): Promise<Record<string, unknown>[]> {
 
 async function fillValid(page: Page, company: string) {
   await page.getByLabel("Full name").fill("Test Person");
-  await page.getByLabel("Work email").fill("test.person@example.com");
+  await page.getByLabel("Email", { exact: true }).fill("test.person@example.com");
   await page.getByLabel("Company").fill(company);
   await page.getByLabel("Country").selectOption("Pakistan");
   await page.getByLabel(/^(Message|What would you like to see\?)$/).fill("Automated end-to-end test submission.");
@@ -33,13 +33,13 @@ test("contact form shows validation errors and blocks invalid submission", async
   await page.goto("/contact");
   await page.getByRole("button", { name: "Send Message" }).click();
   await expect(page.getByText("Full name is required")).toBeVisible();
-  await expect(page.getByText("Work email is required")).toBeVisible();
+  await expect(page.getByText("Email is required")).toBeVisible();
   await expect(page.getByText("Select your country")).toBeVisible();
   await expect(page.getByText("Please accept the privacy policy to continue")).toBeVisible();
   await expect(page.getByLabel("Full name")).toHaveAttribute("aria-invalid", "true");
 
-  await page.getByLabel("Work email").fill("not-an-email");
-  await page.getByLabel("Work email").blur();
+  await page.getByLabel("Email", { exact: true }).fill("not-an-email");
+  await page.getByLabel("Email", { exact: true }).blur();
   await expect(page.getByText("Enter a valid email address")).toBeVisible();
 });
 

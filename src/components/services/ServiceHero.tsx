@@ -8,9 +8,9 @@ import { ServiceVisual } from "./ServiceVisual";
 
 export function ServiceHero({ service }: { service: Product }) {
   return (
-    <section aria-labelledby="service-title" className="bg-ink pt-32 pb-16 text-white sm:pt-40 lg:pb-24">
+    <section aria-labelledby="service-title" className="hero-pad bg-ink text-white">
       <Container>
-        <nav aria-label="Breadcrumb" className="mb-10 text-sm text-ink-muted">
+        <nav aria-label="Breadcrumb" className="mb-8 text-sm text-ink-muted">
           <ol className="flex flex-wrap items-center gap-2">
             <li>
               <Link href="/services" className="link-underline hover:text-white">
@@ -23,15 +23,14 @@ export function ServiceHero({ service }: { service: Product }) {
             </li>
           </ol>
         </nav>
-        <div className="grid items-end gap-12 lg:grid-cols-12">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
-            <p className="eyebrow mb-6">{service.category}</p>
             <h1 id="service-title" className="text-display font-semibold">
               {service.name}
             </h1>
-            <p className="mt-6 text-title font-medium text-white/90">{service.tagline}</p>
-            <p className="mt-6 max-w-xl text-lead text-ink-muted">{service.description}</p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <p className="mt-5 text-title font-medium text-white">{service.tagline}</p>
+            <p className="mt-4 max-w-xl text-lead text-ink-muted">{service.description}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="#get-consultation" variant="inverse">
                 Get a Free Consultation
               </ButtonLink>
@@ -41,9 +40,7 @@ export function ServiceHero({ service }: { service: Product }) {
             </div>
           </div>
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-[6px] border border-ink-line">
-              <ServiceVisual kind={service.visual} tone="dark" />
-            </div>
+            <ServiceVisual kind={service.visual} tone="dark" className="h-[22rem]" />
           </div>
         </div>
       </Container>

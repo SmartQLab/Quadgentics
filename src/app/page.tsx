@@ -1,25 +1,25 @@
 import type { Metadata } from "next";
 
 import { FinalCTA } from "@/components/home/FinalCTA";
+import { HomeFAQ } from "@/components/home/HomeFAQ";
 import { Hero } from "@/components/home/Hero";
-import { Partnership } from "@/components/home/Partnership";
+import { HowWeWork } from "@/components/home/HowWeWork";
 import { ServicesSection } from "@/components/home/ServicesSection";
-import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 import { JsonLd } from "@/components/shared/JsonLd";
-import { getSiteSettings } from "@/lib/content";
+import { getServices, getSiteSettings } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Quadgentics — We Build for the Future",
+  title: "Quadgentics: websites, software and automation from Karachi",
   description:
-    "Quadgentics is a Karachi-based software house building innovative digital products through AI, software development, automation and creative design.",
+    "Quadgentics is a Karachi software house building websites, custom software and ERP, SaaS products, AI automation and design for growing businesses. Free first consultation.",
   path: "/",
   absoluteTitle: true,
 });
 
 export default async function HomePage() {
-  const settings = await getSiteSettings();
+  const [settings, services] = await Promise.all([getSiteSettings(), getServices()]);
 
   return (
     <>
@@ -37,14 +37,10 @@ export default async function HomePage() {
           ...(settings.social.length ? { sameAs: settings.social.map((s) => s.href) } : {}),
         }}
       />
-      <Hero />
-      <ServicesSection />
-      <WhyChooseUs />
-      <Partnership
-        tone="mist"
-        title="Better Together, Building What's Next."
-        body="Through our partnership with Antech Solution, we combine expertise and capabilities to deliver comprehensive technology and digital solutions."
-      />
+      <Hero email={settings.contactEmail} />
+      <ServicesSection services={services} />
+      <HowWeWork />
+      <HomeFAQ />
       <FinalCTA />
     </>
   );

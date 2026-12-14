@@ -8,10 +8,9 @@ interface ServiceCTAProps {
 
 export function ServiceCTA({ service, services }: ServiceCTAProps) {
   return (
-    <section id="get-consultation" aria-labelledby="consultation-title" className="scroll-mt-20 bg-mist py-20 sm:py-28">
+    <section id="get-consultation" aria-labelledby="consultation-title" className="scroll-mt-20 bg-mist section-y">
       <Container className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <p className="eyebrow mb-6">Get a free consultation</p>
           <h2 id="consultation-title" className="text-headline font-semibold text-balance">
             Discuss {service.name} with our team.
           </h2>

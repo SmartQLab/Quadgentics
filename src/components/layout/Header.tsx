@@ -21,14 +21,15 @@ export function Header({ services }: { services: NavService[] }) {
       >
         Skip to content
       </a>
-      <Container className="flex h-[72px] items-center justify-between gap-6">
+      <Container className="flex h-[72px] items-center justify-between gap-3 sm:gap-6">
         <Logo />
         <Suspense fallback={<DesktopNav services={services} items={primaryNav} pathname={null} />}>
           <RoutedDesktopNav services={services} items={primaryNav} />
         </Suspense>
-        <div className="flex items-center gap-3">
-          <ButtonLink href={consultationCta.href} className="hidden min-h-11 px-5 text-sm xl:inline-flex" icon={false}>
-            {consultationCta.label}
+        <div className="flex items-center gap-2 sm:gap-3">
+          <ButtonLink href={consultationCta.href} className="min-h-11 px-4 text-sm whitespace-nowrap sm:px-5" icon={false}>
+            <span className="sm:hidden">Free call</span>
+            <span className="hidden sm:inline">{consultationCta.label}</span>
           </ButtonLink>
           <Suspense
             fallback={<MobileNavigation services={services} items={primaryNav} cta={consultationCta} pathname={null} />}
