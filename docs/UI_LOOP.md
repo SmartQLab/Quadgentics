@@ -115,3 +115,30 @@ _Logged below, newest last._
 - Audit: no horizontal scroll, no broken links, no console errors except the intentional 404 page.
 
 **Remaining:** proof of work, named people, address, response time. These need input from the business (see "Proof we need").
+
+### Round 2 (2026-12-14)
+
+**Scores (reviewer on round-1 build):** clarity 7 · visual 6 · trust 3 · UX 7 · mobile 7 · speed/a11y 8 (all up from round 1). Verdict: would not contact yet.
+
+**Top reasons not to hire:**
+1. No published projects.
+2. No named people.
+3. No legitimacy signals: address, registration, WhatsApp.
+4. Vague "partnership with Antech Solution".
+5. No cost, timeline or engagement-model signal.
+
+**Changes:**
+- Hero board re-laid out as two by two plus a full-width design strip: no empty tiles, richer design panel. Mobile shows three panels, so the page is about 500px shorter.
+- One CTA vocabulary: "Get a Free Consultation" for the main action, "Book a free consultation" in the header and closing bands. Form buttons now use the brand purple.
+- Removed the vague partnership band from home; it is kept on About.
+- New page title: "Quadgentics: websites, software and automation from Karachi". Services and About heroes are stacked so they read cleanly.
+- Services grid: equal-height visuals, and a "Not sure which one fits?" tile fills the empty slot.
+- Contact: on mobile the form now comes right after the intro; "What happens next" follows it.
+- Footer: larger link text, duplicate link removed.
+
+**Verification:**
+- `npm run check`: pass.
+- `npm run test:e2e`: 47/47. One run hit a timing flake in the link-crawl test, which passed alone and on a full rerun.
+- Audit: clean.
+
+**Remaining, needs business input:** case studies, named team, address or registration, WhatsApp number confirmation, response-time commitment, price or engagement model. Also optional: shorten the contact form. "Work email" and "Inquiry type" are asserted by e2e tests and the schema, so that change should be a deliberate product decision.

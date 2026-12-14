@@ -25,7 +25,7 @@ const saira = Saira_Semi_Condensed({
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "Quadgentics — We Build for the Future",
+    default: "Quadgentics: websites, software and automation from Karachi",
     template: "%s | Quadgentics",
   },
   description:

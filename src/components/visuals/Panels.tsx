@@ -30,8 +30,8 @@ function Frame({ label, className, style, children }: PanelProps & { label: stri
 export function ChatPanel(props: PanelProps) {
   return (
     <Frame label="AI Automation" {...props}>
-      <div className="flex flex-1 flex-col justify-end gap-2 text-[0.8125rem] leading-snug">
-        <p className="mb-auto flex items-center gap-2 border-b border-line pb-2 text-xs text-muted">
+      <div className="flex flex-1 flex-col gap-2 text-[0.8125rem] leading-snug">
+        <p className="flex items-center gap-2 border-b border-line pb-2 text-xs text-muted">
           <span className="flex size-6 items-center justify-center rounded-full bg-[#0b7a3e] text-[0.625rem] font-bold text-white">
             Bot
           </span>
@@ -146,35 +146,42 @@ export function SaasPanel(props: PanelProps) {
 export function DesignPanel(props: PanelProps) {
   return (
     <Frame label="UI/UX & Design" {...props}>
-      <div className="flex flex-1 flex-col justify-between gap-2">
-        <span className="font-display text-3xl leading-none font-bold text-ink">Aa</span>
+      <div className="flex flex-1 flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <div className="flex items-baseline gap-3">
+          <span className="font-display text-4xl leading-none font-bold text-ink">Aa</span>
+          <span className="text-[0.75rem] leading-tight text-muted">
+            <span className="block font-semibold text-ink">Heading / Body</span>
+            Type scale and colours
+          </span>
+        </div>
         <div className="flex gap-1.5">
           {["#101827", "#6a2ef0", "#1070ff", "#b9a4ff", "#f4f2fc"].map((c) => (
-            <span key={c} className="size-5 rounded-full border border-line" style={{ background: c }} />
+            <span key={c} className="size-6 rounded-full border border-line" style={{ background: c }} />
           ))}
+        </div>
+        <div className="flex gap-2 text-[0.6875rem] font-semibold">
+          <span className="rounded-full bg-accent-strong px-3 py-1.5 text-white">Primary</span>
+          <span className="rounded-full border border-ink/25 px-3 py-1.5 text-ink">Secondary</span>
         </div>
       </div>
     </Frame>
   );
 }
 
-/** Hero composition: all five services in one board. */
+/** Hero composition: the five services in one board (three on small screens, to keep the page short). */
 export function BuildBoard({ className }: { className?: string }) {
   const i = (n: number) => ({ "--i": n }) as React.CSSProperties;
   return (
     <figure className={cn("relative", className)}>
-      <div
-        aria-hidden
-        className="grid grid-cols-2 gap-3 rounded-2xl bg-mist p-3 sm:grid-cols-6 sm:gap-4 sm:p-5 lg:rounded-3xl"
-      >
-        <BrowserPanel className="col-span-2 sm:col-span-3 sm:min-h-44" style={i(0)} />
-        <ChatPanel className="col-span-2 sm:col-span-3 sm:row-span-2" style={i(1)} />
-        <ErpPanel className="col-span-2 sm:col-span-3" style={i(2)} />
-        <SaasPanel className="col-span-1 sm:col-span-4 sm:min-h-40" style={i(3)} />
-        <DesignPanel className="col-span-1 sm:col-span-2" style={i(4)} />
+      <div aria-hidden className="grid gap-3 rounded-2xl bg-mist p-3 sm:grid-cols-2 sm:gap-4 sm:p-5 lg:rounded-3xl">
+        <BrowserPanel className="sm:min-h-48" style={i(0)} />
+        <ChatPanel className="sm:min-h-48" style={i(1)} />
+        <ErpPanel className="hidden sm:flex" style={i(2)} />
+        <SaasPanel className="hidden sm:flex" style={i(3)} />
+        <DesignPanel className="sm:col-span-2" style={i(4)} />
       </div>
       <figcaption className="mt-3 text-sm text-muted">
-        Illustrative examples of the five things we build, not client screenshots.
+        Illustrative examples of what we build, not client screenshots.
       </figcaption>
     </figure>
   );

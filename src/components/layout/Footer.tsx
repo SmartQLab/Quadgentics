@@ -33,7 +33,7 @@ export function Footer({ settings, services }: FooterProps) {
             <p className="mt-6 max-w-sm text-ink-muted">
               A Karachi software house building websites, custom software, SaaS products, AI automation and design.
             </p>
-            <div className="mt-8 space-y-2 text-sm">
+            <div className="mt-8 space-y-2">
               <p className="font-semibold">Contact</p>
               {contact.map((c) => (
                 <a key={c.href} href={c.href} className="link-underline block text-ink-muted hover:text-white">
@@ -41,9 +41,6 @@ export function Footer({ settings, services }: FooterProps) {
                 </a>
               ))}
               {settings.address && <p className="text-ink-muted">{settings.address}</p>}
-              <Link href="/contact" className="link-underline inline-block text-accent">
-                Send us a message
-              </Link>
             </div>
             {settings.social.length > 0 && (
               <ul className="mt-6 flex gap-4 text-sm">
@@ -67,7 +64,7 @@ export function Footer({ settings, services }: FooterProps) {
             {columns.map((col) => (
               <div key={col.title}>
                 <p className="text-sm font-semibold">{col.title}</p>
-                <ul className="mt-5 space-y-3 text-sm">
+                <ul className="mt-4 space-y-3">
                   {col.links.map((l) => (
                     <li key={l.href}>
                       <Link href={l.href} className="link-underline text-ink-muted hover:text-white">

@@ -40,7 +40,7 @@ export function ServiceHero({ service }: { service: Product }) {
             </div>
           </div>
           <div className="lg:col-span-6">
-            <ServiceVisual kind={service.visual} tone="dark" />
+            <ServiceVisual kind={service.visual} tone="dark" className="h-[22rem]" />
           </div>
         </div>
       </Container>

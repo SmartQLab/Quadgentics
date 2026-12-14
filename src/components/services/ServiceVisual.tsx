@@ -29,12 +29,12 @@ export function ServiceVisual({ kind, tone = "light", className }: ServiceVisual
     <div
       aria-hidden
       className={cn(
-        "flex aspect-[16/10] items-center justify-center rounded-xl p-5 sm:p-8",
+        "flex h-[21rem] items-center justify-center overflow-hidden rounded-xl p-5 sm:p-7",
         tone === "dark" ? "bg-white/[0.06] ring-1 ring-ink-line" : "bg-mist",
         className,
       )}
     >
-      <Panel className="h-full w-full max-w-md [animation:none]" />
+      <Panel className="max-h-full w-full max-w-md [animation:none]" />
     </div>
   );
 }

@@ -71,7 +71,7 @@ export default async function AboutPage() {
             <EmptyState
               title="No client projects are published yet."
               description="Case studies will appear here once clients approve them. Until then, ask us on a free consultation call and we'll walk you through relevant experience."
-              ctaLabel="Ask about our experience"
+              ctaLabel="Book a free consultation"
               ctaHref="/contact"
             />
           )}
@@ -80,8 +80,7 @@ export default async function AboutPage() {
 
       <FinalCTA
         title="Let's create something exceptional."
-        description="Have a project in mind? We'd love to hear about it."
-        ctaLabel="Start a Project"
+        description="Have a project in mind? Book a free consultation and we'll talk through it."
       />
     </>
   );

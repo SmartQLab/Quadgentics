@@ -31,12 +31,25 @@ export default async function ContactPage() {
             <h1 id="contact-title" className="text-headline font-semibold text-balance">
               Let&apos;s talk about your project
             </h1>
-            <p className="mt-6 text-lead text-muted">
+            <p className="mt-5 text-lead text-muted">
               Have an idea, business challenge or project in mind? Get in touch with us and let&apos;s explore how we
-              can help.
+              can help. The first consultation is free.
             </p>
+          </div>
 
-            <ol className="mt-10 border-t border-line">
+          <div
+            id="form"
+            className="sm:rounded-xl sm:border sm:border-line sm:bg-paper sm:p-10 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1"
+          >
+            <h2 className="sr-only">Contact form</h2>
+            <Suspense fallback={<ContactForm products={options} />}>
+              <ContactFormFromParams products={options} />
+            </Suspense>
+          </div>
+
+          <div className="lg:col-span-5">
+            <h2 className="font-display text-title font-semibold">What happens next</h2>
+            <ol className="mt-4 border-t border-line">
               {nextSteps.map((s, i) => (
                 <li key={s.title} className="flex gap-5 border-b border-line py-5">
                   <span className="font-display text-lg leading-6 font-bold text-accent-strong">{i + 1}</span>
@@ -78,13 +91,6 @@ export default async function ContactPage() {
                 )}
               </dl>
             )}
-          </div>
-
-          <div id="form" className="sm:rounded-[4px] sm:border sm:border-line sm:bg-paper sm:p-10 lg:col-span-7">
-            <h2 className="sr-only">Contact form</h2>
-            <Suspense fallback={<ContactForm products={options} />}>
-              <ContactFormFromParams products={options} />
-            </Suspense>
           </div>
         </Container>
       </section>

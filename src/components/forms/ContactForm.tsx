@@ -239,7 +239,7 @@ export function ContactForm({
           type="submit"
           disabled={isSubmitting}
           className={cn(
-            "inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-full bg-ink px-7 font-semibold text-white transition-colors hover:bg-[#1d2a3f] disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:self-start",
+            "inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-full bg-accent-strong px-7 font-semibold text-white transition-colors hover:bg-ink disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:self-start",
           )}
         >
           {isSubmitting && <Loader2 aria-hidden className="size-4 animate-spin" />}
