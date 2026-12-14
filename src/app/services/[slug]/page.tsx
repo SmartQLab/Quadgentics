@@ -6,6 +6,7 @@ import { HowWeWork } from "@/components/home/HowWeWork";
 import { ServiceCTA } from "@/components/services/ServiceCTA";
 import { ServiceFAQ } from "@/components/services/ServiceFAQ";
 import { FeatureGrid, ServiceFeatures } from "@/components/services/ServiceFeatures";
+import { RelatedServices } from "@/components/services/RelatedServices";
 import { ServiceHero } from "@/components/services/ServiceHero";
 import { ServiceScreenshots } from "@/components/services/ServiceScreenshots";
 import { JsonLd } from "@/components/shared/JsonLd";
@@ -59,6 +60,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   if (!service) notFound();
 
   const serviceOptions = services.map(({ slug, name }) => ({ slug, name }));
+  const related = services.map(({ slug, name, tagline }) => ({ slug, name, tagline }));
 
   return (
     <>
@@ -97,7 +99,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <ServiceScreenshots service={service} />
 
       {service.useCases.length > 0 && (
-        <Section tone="mist" labelledBy="usecases-title">
+        <Section labelledBy="usecases-title" className="border-t border-line">
           <h2 id="usecases-title" className="max-w-3xl text-headline font-semibold text-balance">
             What we can build for you
           </h2>
@@ -113,6 +115,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <HowWeWork />
       <ServiceFAQ items={service.faq} />
       <ServiceCTA service={service} services={serviceOptions} />
+      <RelatedServices current={service.slug} services={related} />
     </>
   );
 }

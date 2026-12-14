@@ -13,7 +13,7 @@ import { absoluteUrl } from "@/lib/site-url";
 export const metadata: Metadata = pageMetadata({
   title: "Quadgentics: websites, software and automation from Karachi",
   description:
-    "Quadgentics is a Karachi-based software house building innovative digital products through AI, software development, automation and creative design.",
+    "Quadgentics is a Karachi software house building websites, custom software and ERP, SaaS products, AI automation and design for growing businesses. Free first consultation.",
   path: "/",
   absoluteTitle: true,
 });

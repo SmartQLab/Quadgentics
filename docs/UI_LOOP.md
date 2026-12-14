@@ -142,3 +142,24 @@ _Logged below, newest last._
 - Audit: clean.
 
 **Remaining, needs business input:** case studies, named team, address or registration, WhatsApp number confirmation, response-time commitment, price or engagement model. Also optional: shorten the contact form. "Work email" and "Inquiry type" are asserted by e2e tests and the schema, so that change should be a deliberate product decision.
+
+### Round 3 (2026-12-14)
+
+**Scores (reviewer on round-2 build):** clarity 8 · visual 6 · trust 3 · UX 7 · mobile 7 · speed/a11y 7. Total 38, same as round 2, so no improvement. The speed/a11y point was lost on a false "empty h3" report: the headings contain text plus a screen-reader "Step n:" prefix. The real defect behind it was hero cards caught mid-fade in full-page captures.
+
+**Top reasons not to hire:**
+1. Empty projects page.
+2. No people.
+3. Unexplained partner.
+4. No pricing signal.
+5. Thin, repetitive service pages.
+
+**Changes:**
+- Hero entrance is now movement-only and never hides content.
+- "How we work" is a light connected timeline, which breaks the dark-band rhythm.
+- About: new "At a glance" facts (location, services, partner, contact), all sourced from content. Removed the standalone partnership band.
+- Service pages: an "Often combined with" cross-links block; the use-case section is now on paper so it doesn't sit next to the mist timeline.
+- Consultation form label changed from "What would you like to see?" to "Message".
+- Clearer home meta description.
+
+**Verification:** `npm run check` pass · e2e 47/47 · audit clean.

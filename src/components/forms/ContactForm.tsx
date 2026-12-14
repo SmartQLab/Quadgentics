@@ -208,7 +208,7 @@ export function ContactForm({
 
       <TextAreaField
         id={ids("message")}
-        label={variant === "demo" ? "What would you like to see?" : "Message"}
+        label="Message"
         rows={5}
         error={errors.message?.message}
         className="sm:col-span-2"
