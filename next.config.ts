@@ -11,8 +11,6 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
   // Self-contained Node server for VPS / container deployment (see docs/DEPLOYMENT.md).
   output: "standalone",
   poweredByHeader: false,
