@@ -186,3 +186,30 @@ All but the layout points need real information from the business.
 - The services "Not sure which fits?" tile fills its grid cell.
 
 **Verification:** `npm run check` pass · e2e 47/47 · audit clean.
+
+### Round 5 (2026-12-14): final critique, loop stopped
+
+**Scores (reviewer on round-4 build):** clarity 8 · visual 6 · trust 3 · UX 7 · mobile 7 · speed/a11y 8. Total 39, same as round 4. Verdict: would not contact yet.
+
+**Why stopped before round 6:** scores have plateaued (38 → 38 → 39 → 39). Every reviewer since round 2 names the same blockers, and all of them need real information from the business: published projects, named people, a legal identity and address, and pricing or engagement terms. Design and copy changes cannot raise trust further without inventing proof, which the rules forbid.
+
+**Score history:**
+
+| Round | Clarity | Visual | Trust | UX | Mobile | Speed/a11y |
+| --- | --- | --- | --- | --- | --- | --- |
+| Baseline | 5 | 5 | 2 | 6 | 5 | 4 |
+| 2 | 7 | 6 | 3 | 7 | 7 | 8 |
+| 3 | 8 | 6 | 3 | 7 | 7 | 7 |
+| 4 | 8 | 6 | 3 | 7 | 7 | 8 |
+| 5 | 8 | 6 | 3 | 7 | 7 | 8 |
+
+**Production issue found (not caused by this work):** the live site serves `robots: noindex, nofollow`, `Disallow: /` and canonical URLs pointing at `http://localhost:3000`. Set `NEXT_PUBLIC_SITE_URL=https://quadgentics.com` and `NEXT_PUBLIC_ALLOW_INDEXING=true` in the Cloudflare Workers build environment, then redeploy.
+
+**Next steps that need the business** (each would raise trust or UX):
+1. 1–3 projects with written client approval, or anonymised write-ups the client approves ("inventory system for a Karachi textile trader"), or the team's own products, demos or GitHub.
+2. Founder and team names, photos, roles and LinkedIn profiles.
+3. Registered entity (SECP/NTN) and an office address.
+4. Pricing approach (ranges or minimum engagement), payment milestones, code ownership and post-launch support terms. These can then become FAQ answers.
+5. Whether `+92 310 2104511` is on WhatsApp (if so, add a wa.me link), and a reply-time commitment.
+6. What the Antech Solution partnership covers, and a link to them.
+7. Product decisions: make Country optional and merge "Inquiry type" with "Interested service". Both are asserted by the schema and e2e tests, so they are deliberate changes, not loop tweaks.
