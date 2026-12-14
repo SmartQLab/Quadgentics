@@ -4,7 +4,6 @@ import { Suspense } from "react";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { ContactFormFromParams } from "@/components/forms/ContactFormFromParams";
 import { Container } from "@/components/shared/Container";
-import { Section } from "@/components/shared/Section";
 import { getServices, getSiteSettings } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
@@ -26,22 +25,21 @@ export default async function ContactPage() {
 
   return (
     <>
-      <section aria-labelledby="contact-title" className="bg-paper pt-36 pb-24 sm:pt-44 lg:pb-32">
-        <Container className="grid gap-16 lg:grid-cols-12 lg:gap-12">
+      <section aria-labelledby="contact-title" className="hero-pad bg-paper">
+        <Container className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
-            <p className="eyebrow mb-8">Contact</p>
             <h1 id="contact-title" className="text-headline font-semibold text-balance">
-              Let&apos;s Talk About Your Project.
+              Let&apos;s talk about your project
             </h1>
             <p className="mt-6 text-lead text-muted">
               Have an idea, business challenge or project in mind? Get in touch with us and let&apos;s explore how we
               can help.
             </p>
 
-            <ol className="mt-12 border-t border-line">
+            <ol className="mt-10 border-t border-line">
               {nextSteps.map((s, i) => (
                 <li key={s.title} className="flex gap-5 border-b border-line py-5">
-                  <span className="text-sm font-semibold text-accent-strong tabular-nums">0{i + 1}</span>
+                  <span className="font-display text-lg leading-6 font-bold text-accent-strong">{i + 1}</span>
                   <div>
                     <p className="font-semibold">{s.title}</p>
                     <p className="mt-1 text-sm text-muted">{s.text}</p>
@@ -51,7 +49,7 @@ export default async function ContactPage() {
             </ol>
 
             {(settings.contactEmail || settings.contactPhone || settings.address) && (
-              <dl className="mt-10 space-y-4 text-sm">
+              <dl className="mt-8 space-y-4">
                 {settings.contactEmail && (
                   <div>
                     <dt className="font-semibold">Email</dt>
@@ -90,12 +88,6 @@ export default async function ContactPage() {
           </div>
         </Container>
       </section>
-      <Section tone="ink" labelledBy="contact-closing-title" className="text-center">
-        <h2 id="contact-closing-title" className="text-headline font-semibold text-balance">
-          Your Next Big Idea Starts Here.
-        </h2>
-        <p className="mt-4 text-lead text-ink-muted">Let&apos;s build something meaningful together.</p>
-      </Section>
     </>
   );
 }

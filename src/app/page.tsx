@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 
 import { FinalCTA } from "@/components/home/FinalCTA";
+import { HomeFAQ } from "@/components/home/HomeFAQ";
 import { Hero } from "@/components/home/Hero";
+import { HowWeWork } from "@/components/home/HowWeWork";
 import { Partnership } from "@/components/home/Partnership";
 import { ServicesSection } from "@/components/home/ServicesSection";
-import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 import { JsonLd } from "@/components/shared/JsonLd";
-import { getSiteSettings } from "@/lib/content";
+import { getServices, getSiteSettings } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-url";
 
@@ -19,7 +20,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function HomePage() {
-  const settings = await getSiteSettings();
+  const [settings, services] = await Promise.all([getSiteSettings(), getServices()]);
 
   return (
     <>
@@ -37,12 +38,13 @@ export default async function HomePage() {
           ...(settings.social.length ? { sameAs: settings.social.map((s) => s.href) } : {}),
         }}
       />
-      <Hero />
-      <ServicesSection />
-      <WhyChooseUs />
+      <Hero email={settings.contactEmail} />
+      <ServicesSection services={services} />
+      <HowWeWork />
+      <HomeFAQ />
       <Partnership
         tone="mist"
-        title="Better Together, Building What's Next."
+        title="Better together, building what's next."
         body="Through our partnership with Antech Solution, we combine expertise and capabilities to deliver comprehensive technology and digital solutions."
       />
       <FinalCTA />

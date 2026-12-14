@@ -1,26 +1,29 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Quadgentics design tokens
-   Brand values are proposed (see docs/DEVELOPMENT_PLAN.md) and kept
-   configurable here. Components only reference semantic tokens.
+   Quadgentics design tokens (see docs/UI_LOOP.md)
+   Brand: navy + logo purple. Components only reference semantic tokens.
 ------------------------------------------------------------------- */
 :root {
-  --brand-ink: #101827;
+  --brand-ink: #101827; /* navy */
   --brand-paper: #ffffff;
-  --brand-mist: #f4f5f7;
-  --brand-accent: #9b7cf0; /* logo purple — used on dark (ink) surfaces */
-  --brand-accent-strong: #1456d6; /* AA-compliant logo blue for text on light surfaces */
-  --brand-text: #171b24;
-  --brand-muted: #667085;
-  --brand-line: #e3e6eb;
+  --brand-mist: #f4f2fc; /* lavender mist */
+  --brand-accent: #b9a4ff; /* lilac: accent on navy surfaces */
+  --brand-accent-strong: #6a2ef0; /* logo purple: accent on light surfaces (6.4:1 on white) */
+  --brand-text: #101827;
+  --brand-muted: #475467; /* 7:1 on white */
+  --brand-line: #e1ddf0;
 
-  --brand-ink-muted: #a3acbd; /* muted text on ink */
-  --brand-ink-line: rgb(255 255 255 / 0.12);
+  --brand-ink-muted: #c3cad9; /* muted text on navy */
+  --brand-ink-line: rgb(255 255 255 / 0.14);
 
   /* Exact logo gradient stops — decorative use only (never for text/icons). */
   --brand-gradient-blue: #1070ff;
   --brand-gradient-purple: #6a2ef0;
+
+  /* One vertical rhythm for every section. */
+  --section-y: clamp(4rem, 3rem + 4vw, 7rem);
+  --header-h: 72px;
 }
 
 @theme inline {
@@ -36,17 +39,19 @@
   --color-ink-line: var(--brand-ink-line);
 
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-saira), var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 
-  --text-display: clamp(2.75rem, 1.6rem + 5.2vw, 6.25rem);
-  --text-display--line-height: 0.98;
-  --text-display--letter-spacing: -0.045em;
-  --text-headline: clamp(2rem, 1.35rem + 2.7vw, 3.75rem);
-  --text-headline--line-height: 1.04;
-  --text-headline--letter-spacing: -0.035em;
-  --text-title: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
-  --text-title--line-height: 1.2;
-  --text-title--letter-spacing: -0.02em;
-  --text-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3125rem);
+  /* Major-third scale from a 17–18px base. */
+  --text-display: clamp(2.5rem, 1.9rem + 2.9vw, 4.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.015em;
+  --text-headline: clamp(1.875rem, 1.5rem + 1.6vw, 3rem);
+  --text-headline--line-height: 1.08;
+  --text-headline--letter-spacing: -0.01em;
+  --text-title: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --text-title--line-height: 1.25;
+  --text-title--letter-spacing: -0.005em;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
   --text-lead--line-height: 1.6;
 
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
@@ -92,25 +97,19 @@
 }
 
 @layer components {
-  /* Small uppercase label used above headings */
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--brand-accent-strong);
+  .section-y {
+    padding-block: var(--section-y);
   }
-  .eyebrow::before {
-    content: "";
-    width: 1.5rem;
-    height: 1px;
-    background: currentColor;
+  /* Clears the fixed header on top-of-page heroes. */
+  .hero-pad {
+    padding-top: calc(var(--header-h) + clamp(2.5rem, 1.5rem + 4vw, 5rem));
+    padding-bottom: var(--section-y);
   }
-  .bg-ink .eyebrow {
-    color: var(--brand-accent);
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
   }
 
   /* Animated underline link */
@@ -125,107 +124,25 @@
   .link-underline:focus-visible {
     background-size: 100% 1px;
   }
-
-  /* Fine architectural grid used on dark sections */
-  .grid-lines {
-    background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
-    background-size: 72px 72px;
-  }
 }
 
 /* ------------------------------------------------------------------
-   Reveal on scroll — progressive enhancement, zero JavaScript.
-   Content is fully visible in browsers without scroll-driven animations.
+   The one orchestrated motion moment: hero panels settle in on load.
+   Content is fully visible without animation / with reduced motion.
 ------------------------------------------------------------------- */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-panel {
+    animation: panel-in 0.7s var(--ease-out-quart) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 120ms);
   }
 }
-@keyframes reveal-up {
+@keyframes panel-in {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-/* ------------------------------------------------------------------
-   Hero — technology ecosystem composition
-------------------------------------------------------------------- */
-.hero-stage {
-  perspective: 1600px;
-}
-.hero-scan {
-  animation: hero-scan 6s var(--ease-out-quart) infinite;
-}
-@keyframes hero-scan {
-  0%,
-  15% {
-    transform: translateX(-10%);
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(110%);
-    opacity: 0;
-  }
-}
-/* Pointer-driven isometric tilt for the ecosystem visual: JS sets --tilt-x/--tilt-y,
-   this just smooths the transition back to rest. No keyframe animation here —
-   it would fight with the inline transform on every pointer move. */
-.hero-ecosystem-orbit {
-  transform-style: preserve-3d;
-  transform: rotateX(calc(10deg + var(--tilt-x, 0deg))) rotateY(calc(-12deg + var(--tilt-y, 0deg)));
-  transition: transform 0.5s var(--ease-out-quart);
-}
-.hero-node {
-  animation: hero-float var(--hero-node-duration, 6s) ease-in-out infinite;
-  animation-delay: var(--hero-node-delay, 0s);
-}
-@keyframes hero-float {
-  0%,
-  100% {
-    transform: translate(-50%, -50%) translateZ(var(--hero-node-z, 0px)) translateY(0);
-  }
-  50% {
-    transform: translate(-50%, -50%) translateZ(var(--hero-node-z, 0px)) translateY(-10px);
-  }
-}
-.hero-hub {
-  animation: hero-hub-pulse var(--hero-node-duration, 7s) var(--ease-out-quart) infinite;
-}
-@keyframes hero-hub-pulse {
-  0%,
-  100% {
-    transform: translate(-50%, -50%) translateZ(var(--hero-node-z, 0px)) scale(1);
-  }
-  50% {
-    transform: translate(-50%, -50%) translateZ(var(--hero-node-z, 0px)) scale(1.05);
-  }
-}
-.hero-ring {
-  animation: hero-ring-spin 36s linear infinite;
-}
-@keyframes hero-ring-spin {
-  from {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  to {
-    transform: translate(-50%, -50%) rotate(360deg);
   }
 }

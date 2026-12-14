@@ -17,74 +17,50 @@ export const metadata: Metadata = pageMetadata({
   path: "/about",
 });
 
-const projectCategories = ["Web Development", "SaaS Solutions", "AI & Automation", "Mobile Applications", "Graphic Design"];
-
 export default async function AboutPage() {
   const studies = await getCaseStudies();
   return (
     <>
       <PageHero
-        eyebrow="About Us"
-        title="Meet Quadgentics."
+        title="Meet Quadgentics"
         description="Quadgentics is a Karachi-based software house focused on building innovative digital products and technology solutions. We bring together software development, artificial intelligence, automation and creative design to help businesses transform ideas into reality."
       />
 
       <Section labelledBy="mission-title">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="eyebrow mb-6">Our Mission</p>
-            <h2 id="mission-title" className="text-headline font-semibold text-balance">
-              Empowering businesses with innovative technology.
-            </h2>
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <p className="text-lead text-muted text-pretty">
+        <h2 id="mission-title" className="sr-only">
+          Mission and vision
+        </h2>
+        <dl className="grid gap-10 md:grid-cols-2 md:gap-12">
+          <div className="border-t-2 border-accent-strong pt-6">
+            <dt className="font-display text-title font-semibold">Our mission</dt>
+            <dd className="mt-3 text-lead text-muted text-pretty">
               To empower businesses with innovative technology and creative digital solutions that make a lasting
               impact.
-            </p>
+            </dd>
           </div>
-        </div>
-      </Section>
-
-      <Section tone="mist" labelledBy="vision-title">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="eyebrow mb-6">Our Vision</p>
-            <h2 id="vision-title" className="text-headline font-semibold text-balance">
-              A trusted technology partner, worldwide.
-            </h2>
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <p className="text-lead text-muted text-pretty">
+          <div className="border-t-2 border-ink pt-6">
+            <dt className="font-display text-title font-semibold">Our vision</dt>
+            <dd className="mt-3 text-lead text-muted text-pretty">
               To become a trusted technology partner for businesses worldwide through innovation, quality and
               continuous growth.
-            </p>
+            </dd>
           </div>
-        </div>
+        </dl>
       </Section>
 
       <Partnership
-        eyebrow="Our Partnership"
-        title="Strong Partnerships. Greater Possibilities."
+        title="Strong partnerships, greater possibilities."
         body="Quadgentics collaborates with Antech Solution to expand its capabilities and deliver a wider range of software, AI and digital services."
       />
 
       <Section id="projects" labelledBy="projects-title">
         <SectionHeading
           id="projects-title"
-          eyebrow="Our Projects"
-          title="Our work speaks through innovation."
-          description="Explore our selected projects across different industries and digital platforms."
+          title="Our projects"
+          description="We publish client work only with the client's written approval."
           align="split"
         />
-        <div className="mt-10 flex flex-wrap gap-2">
-          {projectCategories.map((c) => (
-            <span key={c} className="inline-flex rounded-full border border-line px-4 py-2 text-sm font-medium">
-              {c}
-            </span>
-          ))}
-        </div>
-        <div className="mt-16">
+        <div className="mt-10">
           {studies.length > 0 ? (
             <ul className="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
               {studies.map((s) => (
@@ -93,9 +69,9 @@ export default async function AboutPage() {
             </ul>
           ) : (
             <EmptyState
-              title="Real projects are coming soon."
-              description="Real project names, images and case studies will be added here after company approval. In the meantime, we're happy to discuss relevant experience directly."
-              ctaLabel="Talk to our team"
+              title="No client projects are published yet."
+              description="Case studies will appear here once clients approve them. Until then, ask us on a free consultation call and we'll walk you through relevant experience."
+              ctaLabel="Ask about our experience"
               ctaHref="/contact"
             />
           )}
@@ -103,7 +79,7 @@ export default async function AboutPage() {
       </Section>
 
       <FinalCTA
-        title="Let's Create Something Exceptional."
+        title="Let's create something exceptional."
         description="Have a project in mind? We'd love to hear about it."
         ctaLabel="Start a Project"
       />

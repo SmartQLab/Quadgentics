@@ -27,7 +27,7 @@ export function Header({ services }: { services: NavService[] }) {
           <RoutedDesktopNav services={services} items={primaryNav} />
         </Suspense>
         <div className="flex items-center gap-3">
-          <ButtonLink href={consultationCta.href} className="hidden min-h-11 px-5 text-sm xl:inline-flex" icon={false}>
+          <ButtonLink href={consultationCta.href} className="hidden min-h-11 px-5 text-sm sm:inline-flex" icon={false}>
             {consultationCta.label}
           </ButtonLink>
           <Suspense

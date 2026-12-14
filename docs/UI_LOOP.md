@@ -1,0 +1,117 @@
+# UI improvement loop
+
+A build → critique → fix loop for quadgentics.com. Each round, a fresh reviewer who has not seen the code judges the site as a paying client would, from screenshots (375px and 1440px) and the running production build. The biggest problems get fixed first. A round only ships after `npm run check`, `npm run test:e2e`, and a screenshot audit (console errors, broken links, horizontal scroll) all pass.
+
+Stop condition: every score 9+ and the reviewer says "I would contact them", or 6 rounds, or 2 rounds in a row without improvement.
+
+## Target visitor
+
+A business owner or operations lead, mostly in Pakistan, choosing a software house for a website, an ERP/internal system, a SaaS product, automation (WhatsApp bots, chatbots, AI agents) or design work. They are spending their own money, have probably been burned by an agency before, and are comparing 3–5 firms in a few minutes each, often on a phone.
+
+### Their doubts
+
+- "What exactly do you build, and is my problem one of them?"
+- "Are you a real company? Who is behind this? Where are you?"
+- "Have you built anything like this before? Can I see it?"
+- "How does working with you go? What happens after I send a message?"
+- "Will I be stuck with something only you can maintain?"
+- "What does it cost, and how do I avoid committing before I know?"
+- "How fast will you reply, and can I just talk to someone (WhatsApp/phone)?"
+
+### What we can answer honestly today
+
+| Doubt | Honest answer available in the repo |
+| --- | --- |
+| What you build | Five published services with one-line outcomes (`src/content/services.ts`) |
+| Real company / where | Karachi, Pakistan; email `info@quadgentics.com`; phone `+92 310 2104511`; partnership with Antech Solution |
+| How working together goes | Contact → short call to understand goals → approach proposed and work scoped before development begins (service FAQ, contact page "what happens next") |
+| Low-risk first step | Free consultation (existing CTA) |
+| Past work | **Not yet.** No approved projects, testimonials or numbers exist. The site says so honestly. |
+
+### Proof we need from the business (cannot be invented)
+
+1. 2–3 projects that clients have approved for publication: name or anonymised industry, the problem, what was built, and a screenshot.
+2. Any client quote with written permission to use it, including name, role and company.
+3. Team or founder names and photos, and optionally LinkedIn links.
+4. Registered company details (SECP/NTN) or an office address if you're willing to publish them.
+5. Social profiles (LinkedIn, GitHub, Behance/Dribbble for the design work).
+6. Real reply-time commitment and pricing approach (e.g. "fixed quote after discovery"), if management agrees to state them.
+
+## Design plan
+
+**Concept: show the work, not a metaphor.** The hero shows real interface pieces for each service: a WhatsApp-style bot chat, a website frame, an ERP table, a SaaS dashboard skeleton and a brand/type sheet. They are rendered as server HTML/SVG, so they are visible at first paint, legible, and need no WebGL. That one composed panel is the bold element. Everything around it stays quiet.
+
+### Color (brand: navy + logo purple/blue)
+
+| Token | Hex | Use |
+| --- | --- | --- |
+| Navy (ink) | `#101827` | Dark sections, headings, primary buttons |
+| Purple | `#6A2EF0` | Accent: links, focus, key highlights on light surfaces (6.4:1 on white) |
+| Lilac | `#B9A4FF` | Accent on navy |
+| Lavender mist | `#F4F2FC` | Alternate section background |
+| Slate | `#475467` | Muted text (7:1 on white); no opacity-based dimming |
+| Logo blue | `#1070FF` | Decorative only, in the logo gradient |
+
+### Type
+
+- Headings: **Saira Semi Condensed** at 600 weight. Its squared shapes echo the QUADGENTICS wordmark.
+- Body: **Manrope** (already in use).
+- Scale is a ratio of 1.25 from a 17–18px base: display 40→72px, headline 30→48px, title 20→24px, small 14px.
+- Sentence case everywhere, no uppercase eyebrow labels, body copy capped near 65 characters.
+
+### Spacing
+
+- One section rhythm: `--section-y: clamp(4rem, 3rem + 4vw, 7rem)` (64–112px).
+- Heading to content: 40px (56px on desktop).
+- Hero padding is the header height plus a modest gap; no tall empty bands.
+
+### Page structure (home)
+
+1. **Hero:** a plain headline saying what we build and for whom, a one-line supporting sentence, the primary CTA (free consultation) and a secondary one (services). A large visual shows the five services as real UI fragments.
+2. **Services:** five rows, each with the name, a one-line outcome and a link. The whole row is clickable.
+3. **How we work:** four honest steps (get in touch → discovery call → scoped proposal → build) taken from existing copy.
+4. **Why us:** short, concrete, no icon circles.
+5. **FAQ:** answers objections using only facts we have (how to start, tailoring, location/remote, what happens after contact).
+6. **Partnership:** Antech Solution.
+7. **Final CTA:** free consultation, plus direct email/phone.
+
+### Principles
+
+- Every claim must be traceable to `src/content` or the client brief. Missing proof is stated plainly, never faked.
+- One motion moment (hero entrance). Off under `prefers-reduced-motion`.
+- Mobile first; tap targets ≥ 44px; AA contrast or better.
+- Never enable `cacheComponents` or add `"use cache"` (breaks the Cloudflare deploy).
+
+## Rounds
+
+_Logged below, newest last._
+
+### Round 1 (2026-12-14)
+
+**Scores before (baseline, reviewer on the old site):** clarity 5 · visual 5 · trust 2 · UX 6 · mobile 5 · speed/a11y 4. Verdict: would not contact yet.
+
+**Top reasons not to hire:**
+1. No proof of work.
+2. Large blank bands on many pages. The scroll-reveal never fired, so content looked missing.
+3. Anonymous company (no people or address).
+4. Generic copy.
+5. Service list unfocused and inconsistent. The 3D hero also showed "Cloud Infrastructure" and "Cybersecurity", which are not offered.
+
+**Changes:**
+- Removed the WebGL hero (three.js, react-three-fiber, drei, postprocessing). Home load fell from ~15s to ~1s in the local audit.
+- New server-rendered hero board with one legible panel per service. Its caption says it is illustrative, not client work.
+- Hero copy now says what we build, for whom, and where. The hero shows the email as an alternative to the form.
+- Home: the services checklist became five link rows with a one-line outcome each. Added "How we work" (four steps sourced from existing FAQ and contact copy) and an objection FAQ, including an honest "Can we see projects?" answer. Removed generic "Why choose us".
+- Tokens: logo purple is now the accent, contrast is stronger (muted `#475467`), one `--section-y` rhythm, and Saira Semi Condensed for headings.
+- Removed every uppercase eyebrow label, the scroll-reveal, grid-line backgrounds, fake 01/02 numbering on non-sequences, and Title Case headlines.
+- Service names are consistent across nav, home, footer and cards (the footer is generated from the service data).
+- Service pages: high-contrast panel visual, a "Problems this solves" section, "How we work" added, and the duplicate CTA section removed.
+- About: mission and vision merged, the "Mobile Applications" chip removed (not offered), honest empty projects state.
+- Contact: removed the closing band that had no button.
+
+**Verification:**
+- `npm run check`: pass.
+- `npm run test:e2e`: 47/47 pass (axe caught one contrast issue in a new panel, now fixed).
+- Audit: no horizontal scroll, no broken links, no console errors except the intentional 404 page.
+
+**Remaining:** proof of work, named people, address, response time. These need input from the business (see "Proof we need").

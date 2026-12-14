@@ -71,7 +71,7 @@ export function MobileNavigation({ services, items, cta, pathname }: MobileNavig
           </div>
 
           <nav aria-label="Mobile" className="mt-6">
-            <p className="mb-3 text-xs font-semibold tracking-[0.16em] text-accent uppercase">Services</p>
+            <p className="mb-2 text-sm font-semibold text-accent">Services</p>
             <ul className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
               {services.map((s) => (
                 <li key={s.slug} className="border-b border-white/10">

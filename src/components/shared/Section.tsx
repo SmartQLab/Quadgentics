@@ -24,7 +24,7 @@ export function Section({ id, tone = "paper", className, containerClassName, lab
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={cn("py-20 sm:py-28 lg:py-36", tones[tone], className)}
+      className={cn("section-y", tones[tone], className)}
     >
       <Container className={containerClassName}>{children}</Container>
     </section>

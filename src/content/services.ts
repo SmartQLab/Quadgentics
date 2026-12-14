@@ -14,7 +14,7 @@ import type { FAQItem, Product } from "@/types/content";
  * automatically.
  */
 
-const sharedFaq: FAQItem[] = [
+export const sharedFaq: FAQItem[] = [
   {
     question: "How do we get started?",
     answer:

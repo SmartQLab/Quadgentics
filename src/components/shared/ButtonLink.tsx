@@ -6,9 +6,9 @@ import { cn } from "@/lib/utils";
 type Variant = "primary" | "secondary" | "inverse" | "ghost-inverse" | "text";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-ink text-white hover:bg-[#1d2a3f]",
-  secondary: "border border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-white",
-  inverse: "bg-white text-ink hover:bg-accent hover:text-ink",
+  primary: "bg-accent-strong text-white hover:bg-ink",
+  secondary: "border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-white",
+  inverse: "bg-white text-ink hover:bg-accent",
   "ghost-inverse": "border border-white/25 text-white hover:border-white hover:bg-white hover:text-ink",
   text: "px-0! text-accent-strong",
 };
@@ -21,7 +21,7 @@ interface ButtonLinkProps {
   icon?: boolean;
 }
 
-export function ButtonLink({ href, variant = "primary", className, children, icon = true }: ButtonLinkProps) {
+export function ButtonLink({ href, variant = "primary", className, children, icon = false }: ButtonLinkProps) {
   return (
     <Link
       href={href}

@@ -38,18 +38,18 @@ async function ProjectContent({ params }: { params: Promise<{ slug: string }> })
 
   return (
     <article>
-      <header className="border-b border-line pt-36 pb-16 sm:pt-44">
+      <header className="hero-pad border-b border-line">
         <Container>
           <Link href="/about#projects" className="link-underline text-sm text-muted">
             ← All projects
           </Link>
-          <p className="eyebrow mt-10 mb-6">{study.industry}</p>
+          <p className="mt-10 mb-4 text-sm font-semibold text-accent-strong">{study.industry}</p>
           <h1 className="max-w-5xl text-headline font-semibold text-balance">{study.title}</h1>
           <p className="mt-6 max-w-3xl text-lead text-muted">{study.summary}</p>
           <p className="mt-6 text-sm font-semibold">{study.client}</p>
         </Container>
       </header>
-      <Container className="grid gap-14 py-20 lg:grid-cols-12">
+      <Container className="section-y grid gap-14 lg:grid-cols-12">
         <div className="space-y-12 lg:col-span-8">
           {[
             ["The challenge", study.challenge],

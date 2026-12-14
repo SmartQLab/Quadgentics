@@ -11,7 +11,6 @@ export function CaseStudies({ studies }: { studies: CaseStudy[] }) {
     <Section tone="mist" labelledBy="cases-title">
       <SectionHeading
         id="cases-title"
-        eyebrow="Projects"
         title="Crafting digital success stories."
         description="We publish client work only with the client's written approval."
         align="split"
@@ -38,8 +37,8 @@ export function CaseStudies({ studies }: { studies: CaseStudy[] }) {
 
 export function CaseStudyCard({ study }: { study: CaseStudy }) {
   return (
-    <li className="reveal group relative border-t border-ink pt-6">
-      <p className="text-xs font-semibold tracking-[0.14em] text-accent-strong uppercase">{study.industry}</p>
+    <li className="group relative border-t border-ink pt-6">
+      <p className="text-sm font-semibold text-accent-strong">{study.industry}</p>
       <h3 className="mt-3 text-title font-semibold">
         <Link href={`/projects/${study.slug}`} className="after:absolute after:inset-0">
           {study.title}
