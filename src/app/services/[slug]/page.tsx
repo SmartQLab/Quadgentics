@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 
-import { HowWeWork } from "@/components/home/HowWeWork";
 import { ServiceCTA } from "@/components/services/ServiceCTA";
 import { ServiceFAQ } from "@/components/services/ServiceFAQ";
 import { FeatureGrid, ServiceFeatures } from "@/components/services/ServiceFeatures";
@@ -112,7 +111,6 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <ListSection id="integrations-title" title="Works with" items={service.integrations} />
       <ListSection id="deployment-title" title="Deployment options" items={service.deployment} />
 
-      <HowWeWork />
       <ServiceFAQ items={service.faq} />
       <ServiceCTA service={service} services={serviceOptions} />
       <RelatedServices current={service.slug} services={related} />

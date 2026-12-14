@@ -163,3 +163,26 @@ _Logged below, newest last._
 - Clearer home meta description.
 
 **Verification:** `npm run check` pass · e2e 47/47 · audit clean.
+
+### Round 4 (2026-12-14)
+
+**Scores (reviewer on round-3 build):** clarity 8 · visual 6 · trust 3 · UX 7 · mobile 7 · speed/a11y 8. Total 39, up 1. Verdict: would not contact yet.
+
+**Top reasons not to hire:**
+1. No proof of work.
+2. No faces or legal identity.
+3. No price or engagement model.
+4. Five services with no visible specialism.
+5. Thin service pages (no stack, timelines or integrations).
+
+All but the layout points need real information from the business.
+
+**Changes:**
+- Hero names who it is for: "startups and growing businesses", from the existing FAQ.
+- The consultation CTA stays visible in the mobile header ("Free call").
+- Form label "Work email" changed to "Email", plus its error message. The e2e tests now assert the new wording; same checks, none removed.
+- Removed the repeated "How we work" block from service pages.
+- One shared closing band (About no longer has its own copy).
+- The services "Not sure which fits?" tile fills its grid cell.
+
+**Verification:** `npm run check` pass · e2e 47/47 · audit clean.

@@ -44,7 +44,7 @@ export const inquirySchema = z.object({
   email: z
     .string()
     .trim()
-    .min(1, { error: "Work email is required" })
+    .min(1, { error: "Email is required" })
     .max(160, { error: "Email is too long" })
     .pipe(z.email({ error: "Enter a valid email address" })),
   company: trimmed(2, 120, "Company"),

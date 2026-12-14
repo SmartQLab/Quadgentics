@@ -151,7 +151,7 @@ export function ContactForm({
       <TextField id={ids("name")} label="Full name" autoComplete="name" error={errors.fullName?.message} {...register("fullName")} />
       <TextField
         id={ids("email")}
-        label="Work email"
+        label="Email"
         type="email"
         autoComplete="email"
         inputMode="email"

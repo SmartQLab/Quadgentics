@@ -122,10 +122,7 @@ export default async function AboutPage() {
         </div>
       </Section>
 
-      <FinalCTA
-        title="Let's create something exceptional."
-        description="Have a project in mind? Book a free consultation and we'll talk through it."
-      />
+      <FinalCTA />
     </>
   );
 }

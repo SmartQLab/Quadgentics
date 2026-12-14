@@ -8,7 +8,7 @@ export function Hero({ email }: { email?: string | null }) {
       <Container className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           <h1 id="hero-title" className="text-display font-semibold text-balance lg:text-[3.75rem]">
-            Websites, software and automation for growing businesses.
+            Websites, software and automation for startups and growing businesses.
           </h1>
           <p className="mt-6 max-w-[52ch] text-lead text-muted text-pretty">
             Quadgentics is a software house in Karachi. Tell us what is slowing your business down. We scope the right

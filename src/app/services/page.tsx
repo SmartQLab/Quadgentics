@@ -29,7 +29,7 @@ export default async function ServicesPage() {
           {services.map((s) => (
             <ServiceCard key={s.slug} {...s} />
           ))}
-          <article className="flex flex-col gap-6 self-start rounded-xl bg-mist p-7">
+          <article className="flex flex-col justify-center gap-6 rounded-xl bg-mist p-7">
             <div>
               <h3 className="text-title font-semibold">Not sure which one fits?</h3>
               <p className="mt-2 text-muted">
