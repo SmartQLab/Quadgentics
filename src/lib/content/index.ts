@@ -1,5 +1,4 @@
 import "server-only";
-import { cacheLife, cacheTag } from "next/cache";
 
 import { services as localServices } from "@/content/services";
 import { caseStudies as localCaseStudies, siteSettings as localSettings } from "@/content/site";
@@ -16,10 +15,6 @@ import { isCaseStudyPublic, isProductPublic } from "./rules";
  * content is served so the site stays up.
  */
 async function load<T>(query: string, fallback: T, tag: string): Promise<T> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag(tag);
-
   if (!isSanityConfigured()) return fallback;
   try {
     const result = await sanityQuery<T | null>(query);
