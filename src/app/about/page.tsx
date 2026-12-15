@@ -89,8 +89,8 @@ export default async function AboutPage() {
       <Section tone="mist" labelledBy="team-title">
         <SectionHeading
           id="team-title"
-          title="The team"
-          description="The people you will work with. Each profile opens on LinkedIn."
+          title="The founders"
+          description="Quadgentics is run by its four co-founders, the people you will work with."
           className="[&_p]:text-muted"
         />
         <div className="mt-8">
