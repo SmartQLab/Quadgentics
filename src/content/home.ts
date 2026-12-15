@@ -38,5 +38,10 @@ export const homeFaq: FAQItem[] = [
     answer:
       "We publish client work only with the client's written approval, and none is published on this site yet. On the consultation call we can walk you through relevant experience directly.",
   },
+  {
+    question: "Who will we be working with?",
+    answer:
+      "Quadgentics is run by its four co-founders in Karachi: Ubaid Farhan (CEO), Muhammad Noman (CTO), Rao Faizan Raza (COO) and Anoosh Ali (Creative Head). Their LinkedIn profiles are linked on this page and on our About page.",
+  },
   ...sharedFaq,
 ];

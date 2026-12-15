@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { FinalCTA } from "@/components/home/FinalCTA";
+import { Founders } from "@/components/home/Founders";
 import { HomeFAQ } from "@/components/home/HomeFAQ";
 import { Hero } from "@/components/home/Hero";
 import { HowWeWork } from "@/components/home/HowWeWork";
@@ -40,6 +41,7 @@ export default async function HomePage() {
       <Hero email={settings.contactEmail} />
       <ServicesSection services={services} />
       <HowWeWork />
+      <Founders />
       <HomeFAQ />
       <FinalCTA />
     </>

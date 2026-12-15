@@ -207,9 +207,9 @@ All but the layout points need real information from the business.
 
 **Next steps that need the business** (each would raise trust or UX):
 1. 1–3 projects with written client approval, or anonymised write-ups the client approves ("inventory system for a Karachi textile trader"), or the team's own products, demos or GitHub.
-2. Founder and team names, photos, roles and LinkedIn profiles.
+2. ~~Team~~ added (2026-12-15): four co-founders with roles, photos and LinkedIn links, on Home and About.
 3. Registered entity (SECP/NTN) and an office address.
 4. Pricing approach (ranges or minimum engagement), payment milestones, code ownership and post-launch support terms. These can then become FAQ answers.
 5. Whether `+92 310 2104511` is on WhatsApp (if so, add a wa.me link), and a reply-time commitment.
-6. What the Antech Solution partnership covers, and a link to them.
+6. ~~Link to Antech Solution~~ added (theantechsolution.cloud). Still useful: what the partnership covers.
 7. Product decisions: make Country optional and merge "Inquiry type" with "Interested service". Both are asserted by the schema and e2e tests, so they are deliberate changes, not loop tweaks.
