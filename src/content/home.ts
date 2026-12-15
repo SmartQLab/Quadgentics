@@ -38,5 +38,10 @@ export const homeFaq: FAQItem[] = [
     answer:
       "We publish client work only with the client's written approval, and none is published on this site yet. On the consultation call we can walk you through relevant experience directly.",
   },
+  {
+    question: "Who will we be working with?",
+    answer:
+      "Our team in Karachi. You can see who we are, with links to each person's LinkedIn profile, on our About page.",
+  },
   ...sharedFaq,
 ];

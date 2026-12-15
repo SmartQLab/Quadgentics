@@ -7,6 +7,8 @@ import { EmptyState } from "@/components/shared/EmptyState";
 import { PageHero } from "@/components/shared/PageHero";
 import { Section } from "@/components/shared/Section";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { TeamList } from "@/components/shared/TeamList";
+import { team } from "@/content/team";
 import { getCaseStudies, getServices, getSiteSettings } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
@@ -52,7 +54,16 @@ export default async function AboutPage() {
           </div>
           <div className="border-b border-line py-5 sm:pr-6">
             <dt className="text-sm font-semibold text-accent-strong">Partner</dt>
-            <dd className="mt-1 text-lg font-medium">Antech Solution</dd>
+            <dd className="mt-1 text-lg font-medium">
+              <a
+                href="https://theantechsolution.cloud/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-accent-strong underline-offset-4 hover:text-accent-strong"
+              >
+                Antech Solution<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </dd>
             <dd className="text-muted">Extends the software, AI and digital services we can deliver</dd>
           </div>
           <div className="border-b border-line py-5">
@@ -75,7 +86,19 @@ export default async function AboutPage() {
         </dl>
       </Section>
 
-      <Section tone="mist" labelledBy="mission-title">
+      <Section tone="mist" labelledBy="team-title">
+        <SectionHeading
+          id="team-title"
+          title="The team"
+          description="The people you will work with. Each profile opens on LinkedIn."
+          className="[&_p]:text-muted"
+        />
+        <div className="mt-8">
+          <TeamList members={team} />
+        </div>
+      </Section>
+
+      <Section labelledBy="mission-title" className="border-b border-line">
         <h2 id="mission-title" className="sr-only">
           Mission and vision
         </h2>
